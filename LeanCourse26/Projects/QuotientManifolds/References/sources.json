@@ -1,0 +1,64 @@
+{
+  "retrievedOn": "2026-12-06",
+  "purpose": "Read-only reference snapshots; not a standalone Lean package",
+  "courseMathlibCommit": "c55e6e786f49471c72fbddbec5415808896aec1e",
+  "files": [
+    {
+      "local": "Quotient-original.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "9da60c2df334c05bcf3b745a17854c9404bb0518",
+      "path": "Mathlib/Geometry/Manifold/Instances/Quotient.lean",
+      "gitBlobSha": "26ee6f27df503fcab7e15700f27c4d3c9ad2262b"
+    },
+    {
+      "local": "ContMDiffTransitions.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "Mathlib/Geometry/Manifold/ContMDiffTransitions.lean",
+      "gitBlobSha": "13eb1571b7fc0f0e6513dba26c4d1a79d4f8d739"
+    },
+    {
+      "local": "Quotient-pr46414.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "Mathlib/Geometry/Manifold/Instances/Quotient.lean",
+      "gitBlobSha": "4bee6624d01f30303817743bfcf5852fbe6e7cf0"
+    },
+    {
+      "local": "ChartedSpace.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "Mathlib/Geometry/Manifold/ChartedSpace.lean",
+      "gitBlobSha": "2d513afc7f4bbd8a3369b59d5f6e5f0d86744397"
+    },
+    {
+      "local": "CoveringQuotient.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "Mathlib/Topology/Covering/Quotient.lean",
+      "gitBlobSha": "dfdd9d508b97fac99ea4837e63e6b10e9f30af44"
+    },
+    {
+      "local": "SMul.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "Mathlib/Geometry/Manifold/Algebra/SMul.lean",
+      "gitBlobSha": "8af77368743d4fa9e8637d59b521ed7f0f9a033e"
+    },
+    {
+      "local": "LICENSE",
+      "repository": "pepamontero/mathlib4",
+      "commit": "95bfc71a4d9c3975452d172a67e3f92a79ae2746",
+      "path": "LICENSE",
+      "gitBlobSha": "8dada3edaf50dbc082c9a125058f25def75e625a"
+    },
+    {
+      "local": "Quotient-pr40727.lean",
+      "repository": "pepamontero/mathlib4",
+      "commit": "e5d83ac36a621e1e409df096f726bb3be7f1a648",
+      "path": "Mathlib/Geometry/Manifold/Instances/Quotient.lean",
+      "gitBlobSha": "502f73460f60ba2017cb45a018ef7c08ce341d21",
+      "reference": "https://github.com/leanprover-community/mathlib4/pull/40727"
+    }
+  ]
+}
