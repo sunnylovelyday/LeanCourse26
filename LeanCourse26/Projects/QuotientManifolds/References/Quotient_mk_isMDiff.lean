@@ -6,6 +6,7 @@ module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Topology.Covering.Quotient
+public import LeanProject.LeanCourse26.Projects.QuotientManifolds.References.Quotient-original
 
 /-!
 # Quotients of manifolds
@@ -40,10 +41,26 @@ variable {M : Type*} [TopologicalSpace M]
   [T2Space M] [LocallyCompactSpace M]
   {H : Type*} [TopologicalSpace H] [ChartedSpace H M]
 
+#check orbitRel.Quotient.orbit_mk
+
+/-variable {q := orbitRel.Quotient.orbit_mk}
+-/
+
 namespace orbitRel.Quotient
 
 /-!
 ## Main Result: the quotien map is C^n
 -/
 
-variable {x y : orbitRel.Quotient G M}
+
+variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
+  {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {I : ModelWithCorners 𝕜 E H} {n : ℕ∞ω} [IsManifold I n M][isManifold_quotient_of_contMDiffConstSMul]
+
+open orbitRel.Quotient IsManifold
+
+def q : M → orbitRel.Quotient G M := fun m ↦ ⟦m⟧
+
+
+theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : CMDiff n q := by
+  sorry
