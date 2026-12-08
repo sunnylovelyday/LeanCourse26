@@ -1,0 +1,318 @@
+{
+  "repository": "https://github.com/fpvandoorn/LeanCourse25",
+  "commit": "a6bf37fd3c65d80a7e4dd95e89d7b5cc53e85d20",
+  "retrieved": "2026-11-29",
+  "directory": "LeanCourse25/Lectures",
+  "files": [
+    {
+      "path": "LeanCourse25/Lectures/DifferentialGeometryNotation.lean",
+      "size": 43671,
+      "gitBlobSha1": "8900dd38c694ce968e0b66461e1c7ef50f7e711e"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Immersion.lean",
+      "size": 39219,
+      "gitBlobSha1": "02ddc1b10c078840e14da567f8e4d0f06db260aa"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture1.lean",
+      "size": 5398,
+      "gitBlobSha1": "0d58609a2dc5b907a664cc4bc538c95539e5a4ff"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture10.lean",
+      "size": 10189,
+      "gitBlobSha1": "b9dfacf636173c1d407673a6b15507a06783d93c"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture10Before.lean",
+      "size": 8096,
+      "gitBlobSha1": "5a5449392713196fc920e9be684a2a8eb525d07a"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture11.lean",
+      "size": 11580,
+      "gitBlobSha1": "507c73c04e4e57c16a258507da21a3d323d514b3"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture11Before.lean",
+      "size": 10612,
+      "gitBlobSha1": "60b405b0884dc11d485e752def5043a5f84c7af2"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture12.lean",
+      "size": 11517,
+      "gitBlobSha1": "9bfde1cf5fb212ef3ed4176c44eb369268d2a052"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture12Before.lean",
+      "size": 10911,
+      "gitBlobSha1": "445ff4aad4c205cf8626510597fd05c18ef75b78"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture13.lean",
+      "size": 14289,
+      "gitBlobSha1": "cd9b15039bcba541ff0c6d58ad1d239971d6e985"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture13Before.lean",
+      "size": 13719,
+      "gitBlobSha1": "6d0b26962b9a750f53f596bc89a2302b87e670e7"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture14.lean",
+      "size": 10546,
+      "gitBlobSha1": "f00927f852523a9d9d649ab1984a00f056e144d5"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture14Before.lean",
+      "size": 16588,
+      "gitBlobSha1": "04d3a2c8a4aa71d5306fe15baa2ea17d643ff469"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture15.lean",
+      "size": 16300,
+      "gitBlobSha1": "c8d6bc90fb7b3fd82559d9d98aa9998bdc2f7b3f"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture15Before.lean",
+      "size": 15040,
+      "gitBlobSha1": "63f518c66d21d8d39afcfd08307de5476a3f75dc"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture16.lean",
+      "size": 14848,
+      "gitBlobSha1": "6ef251756763ab31fe2171775ce6446be043dad2"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture16Before.lean",
+      "size": 11915,
+      "gitBlobSha1": "ec7214775d2198218d45ec50f921dd9528a57a8b"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture17.lean",
+      "size": 16905,
+      "gitBlobSha1": "9dae08cafc7b85502d035551bbeb7a4921c18a8a"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture17Before.lean",
+      "size": 16178,
+      "gitBlobSha1": "7c0f72c727ce8894bcb3bcf4e45eaab937a271c6"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture18.lean",
+      "size": 15183,
+      "gitBlobSha1": "36c9461cc1a9a897d0e3d6f53065f65324118bac"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture18Before.lean",
+      "size": 13745,
+      "gitBlobSha1": "81f73a16d22c42ee35a573c5b08bb909c0b236e5"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture19.lean",
+      "size": 13782,
+      "gitBlobSha1": "b2cdacdd4b741b60f341ffbb147bd1708ca75b31"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture19Before.lean",
+      "size": 12402,
+      "gitBlobSha1": "2cbf04073232f433e211c38b0877fbde3eb9f454"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture1Before.lean",
+      "size": 4578,
+      "gitBlobSha1": "63fea4c4247d01849d37c648e0251e4e5a51d0a9"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture2.lean",
+      "size": 10245,
+      "gitBlobSha1": "a911b458108b24ad6bf577e16ce1c3ffea926eed"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture20.lean",
+      "size": 14229,
+      "gitBlobSha1": "b43c5bead5ce88810e6765763f118dc9783ac54e"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture20Before.lean",
+      "size": 13624,
+      "gitBlobSha1": "a1f3035ede02fcdd4c31298c5cc553cdecc6c561"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture21.lean",
+      "size": 14433,
+      "gitBlobSha1": "692e3fa8558f0c47a6ddab7ab1b8e8daeee341df"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture21After.lean",
+      "size": 17668,
+      "gitBlobSha1": "4c9a3a6a151f743c6904713d59130c332879cc6f"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture22.lean",
+      "size": 7646,
+      "gitBlobSha1": "0b5566ab2ed245442f24623bd2b32f3a8a609eed"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture22Before.lean",
+      "size": 7312,
+      "gitBlobSha1": "26189885b8a80b02bc0f6a810241c30cc4d41164"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture23.lean",
+      "size": 13200,
+      "gitBlobSha1": "ae618f4e81b32fe753f90995764a004e4a2cebe5"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture23Before.lean",
+      "size": 12341,
+      "gitBlobSha1": "53c32909cd75c2b258e7ad30171000b2fc8d2d12"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture24-supporting_slides.pdf",
+      "size": 414804,
+      "gitBlobSha1": "fe6a9ddcd7bfcbfe9b66a4f6f06d9d3dffb9da26"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture24.lean",
+      "size": 10825,
+      "gitBlobSha1": "52ab45750fe105edee260d9d4a930d970192c646"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture24After.lean",
+      "size": 11181,
+      "gitBlobSha1": "57eeb516a7cabe9020249c9f4fb17aa380107353"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture25.lean",
+      "size": 13271,
+      "gitBlobSha1": "70f1a07ad1b541687eefa39de58bc7bff9a1f406"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture26.lean",
+      "size": 10522,
+      "gitBlobSha1": "09ae46c3fb0981a774c9f0b00c1b8136e4e6d84e"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture26Before.lean",
+      "size": 8971,
+      "gitBlobSha1": "2e289c6d4f92630080a07cc340ced1bec5272f75"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture27.lean",
+      "size": 10188,
+      "gitBlobSha1": "7ce7313d2bed9b7b1ee4ca01de318d734edab3df"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture27Before.lean",
+      "size": 8803,
+      "gitBlobSha1": "c448ca641c7221d3a80f7bf19d0d580cf4baf829"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture28.lean",
+      "size": 11971,
+      "gitBlobSha1": "2efb7d23727ce142f7e4fa6c9a1f5cce6cabcadb"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture28Before.lean",
+      "size": 11960,
+      "gitBlobSha1": "a7cdd9cdc74cfeaf87a49f9079428c20f533dd44"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture2Before.lean",
+      "size": 8617,
+      "gitBlobSha1": "ab4c8fe3ef07f3581bbac7478af682c22d017964"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture3.lean",
+      "size": 9503,
+      "gitBlobSha1": "b7202f51cc0c33db76d4391cd4a493c1b58f13ab"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture3Before.lean",
+      "size": 8909,
+      "gitBlobSha1": "44f3e20c7a78ec9f798d62e6fca52b177caaefd6"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture4.lean",
+      "size": 15645,
+      "gitBlobSha1": "aafc3eb8dcdb023214a81d90342f6bbd06c87df6"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture4Before.lean",
+      "size": 13299,
+      "gitBlobSha1": "bae032f96dcb3500b5e98e882958ec448806faa6"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture5.lean",
+      "size": 10936,
+      "gitBlobSha1": "e5db270c5804c3a90fddae9df0351814d8f66416"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture5Before.lean",
+      "size": 9400,
+      "gitBlobSha1": "a5fabd19801b95fb7ec56c93e86578f0d899e5cc"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture6.lean",
+      "size": 11672,
+      "gitBlobSha1": "df20547c154b817612cc9f90bcfbbe0f6b9e5f1c"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture6Before.lean",
+      "size": 10224,
+      "gitBlobSha1": "8d072f8bac9c4d1917e4b2f97a1b40a20876666a"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture7.lean",
+      "size": 10459,
+      "gitBlobSha1": "22774cef7117261c0c41c2249b545d4280b4c24c"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture7Before.lean",
+      "size": 9251,
+      "gitBlobSha1": "9729107c9490cf14560b15902af9a8ea6d121fd4"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture8.lean",
+      "size": 8724,
+      "gitBlobSha1": "e456fcd88a45007a9290003699fcd248970ebbca"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture8Before.lean",
+      "size": 6887,
+      "gitBlobSha1": "ba8ffbae3f3cca76fd1b03bdc3ccd5bd1a629a54"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture9.lean",
+      "size": 4030,
+      "gitBlobSha1": "18f64322d819962cea461ed1a86f682d1e80ffe1"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Lecture9Before.lean",
+      "size": 3307,
+      "gitBlobSha1": "79e3e63aec32250781d3185bafe07a0ce3097216"
+    },
+    {
+      "path": "LeanCourse25/Lectures/LocalSourceTargetProperty.lean",
+      "size": 13076,
+      "gitBlobSha1": "3d6966d7ebb14eece1f5765ba0de88eae33f5a7a"
+    },
+    {
+      "path": "LeanCourse25/Lectures/README.md",
+      "size": 2599,
+      "gitBlobSha1": "3636b9fde078f9f2e16dad3a2d40a8fec5e4bfdf"
+    },
+    {
+      "path": "LeanCourse25/Lectures/Review.lean",
+      "size": 6206,
+      "gitBlobSha1": "0c34dcbb6cd3ae68d55ff19352f5606e81d84fda"
+    },
+    {
+      "path": "LeanCourse25/Lectures/SmoothEmbedding.lean",
+      "size": 4508,
+      "gitBlobSha1": "1b03a7179f54053c551c0b6e6fb297a07cb01514"
+    }
+  ]
+}
