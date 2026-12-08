@@ -2,11 +2,12 @@
 # Project for Lean Course 2026 Quotient map is C^n
 Project participants: Jinghao Xu, Theodor Müller
 -/
+import LeanCourse26.Projects.QuotientManifolds.References.Quotient_original
 module
 
 public import Mathlib.Geometry.Manifold.Algebra.SMul
 public import Mathlib.Topology.Covering.Quotient
-public import LeanProject.LeanCourse26.Projects.QuotientManifolds.References.Quotient-original
+
 
 /-!
 # Quotients of manifolds
