@@ -61,6 +61,10 @@ open orbitRel.Quotient IsManifold
 variable (G M) in
 def q : M → orbitRel.Quotient G M := fun m ↦ ⟦m⟧
 
+variable (G M) in
+def q' := (Quotient.mk (orbitRel G M))
+
+example : q = q' := by rfl
 
 #check extChartAt
 
@@ -69,5 +73,14 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
   constructor
   · exact continuous_quotient_mk'
   · rintro x y
+    rw [IsOpen.contDiffOn_iff]
+    · intro a ha
+      have hq : IsLocalHomeomorph (q M G) := by
+        exact isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul
+      rw [show extChartAt I y = (chartAt H y).extend I from rfl]
+      rw [show chartAt H y
+        = hq.localInverseAt (Quotient.out y) ≫ₕ chartAt H (Quotient.out y) from rfl]
 
-    sorry
+
+      sorry
+    · sorry
