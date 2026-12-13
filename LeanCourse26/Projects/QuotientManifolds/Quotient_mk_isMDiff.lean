@@ -68,32 +68,31 @@ example : q = q' := by rfl
 
 #check extChartAt
 
-variable (𝕜 G H) in
 theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G) := by
-  rename_i hContMDiffConstSMul
+
+  /-checking differentiability pointwise-/
   rw [contMDiff_iff]
   constructor
   · exact continuous_quotient_mk'
   · rintro x y a ⟨hax, hay⟩
 
+    /- unfold the Definition of the chart of the Quotient Manifold -/
     rw [show extChartAt I y = (chartAt H y).extend I from rfl]
     have hq : IsLocalHomeomorph (q M G) := by
       exact isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul
     rw [show chartAt H y =
     hq.localInverseAt (Quotient.out y) ≫ₕ chartAt H (Quotient.out y) from rfl]
-
     simp only [OpenPartialHomeomorph.extend, OpenPartialHomeomorph.trans_toPartialEquiv,
       PartialEquiv.coe_trans]
 
+    /- On the target the localinverse is actually the inverse of `q` -/
     have hcancel (z : M)
     (hz : z ∈ (hq.localInverseAt (Quotient.out y)).target) :
     (hq.localInverseAt (Quotient.out y)).toPartialEquiv (q M G z) = z := by
       simpa only [OpenPartialHomeomorph.coe_toPartialEquiv, hq.localInverseAt_symm] using
         (hq.localInverseAt (Quotient.out y)).right_inv hz
 
-    /- obtain a neighborhood
-    `U ⊆ (extChartAt I x).symm^(-1)(g^(-1)(hq.localInverseAt (Quotient.out y))).target`
-    of `a` such that for all `s ∈ U` we have equlaity.    -/
+    /- We can find a `g ∈ G` which moves `a` into the target of the localinverse -/
     obtain ⟨g, hg⟩ : ∃ (g : G), g • ((extChartAt I x).symm a)
       ∈ (hq.localInverseAt (Quotient.out y)).target := by
       have h_ima_y : ⟦((extChartAt I x).symm a)⟧ ∈ (hq.localInverseAt (Quotient.out y)).source := by
@@ -106,6 +105,8 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
         exact hay'.1
       exact exists_smul_mem_localInverseAt_target h_ima_y
 
+    /- `U` is the preimage under the scalar multiplication of the open set to which
+    `extChartAt I x).symm a` belongs -/
     let U := (extChartAt I x).symm⁻¹' ((g⁻¹ • ·)'' (hq.localInverseAt (Quotient.out y)).target
       ∩ (extChartAt I x).source) ∩ ((extChartAt I x).target ∩
       ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
@@ -145,6 +146,8 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
       apply Filter.inter_mem
       · exact mem_nhdsWithin_of_mem_nhds hpre
       · exact self_mem_nhdsWithin
+
+    /- On `U` the quotient map is the same as the coordinate change of multiplying with `g` -/
     have h_quot_onChart_Eq_smul_withinAt : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
       (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
 
@@ -169,6 +172,8 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
         have hc := hcancel _ hgs
         simp only [OpenPartialHomeomorph.coe_toPartialEquiv] at hc
         rw [← hq_smul, hc]
+
+    /- Restricting to the smaller domain `U` -/
     apply (contDiffWithinAt_inter' hU_open).mp
     have hU_simp : U = ((extChartAt I x).target ∩
       ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source ∩ U) := by
@@ -183,13 +188,12 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
       simp only [Set.inter_comm, Set.inter_left_comm,
       Set.inter_self]
       simp only [← Set.inter_assoc, Set.inter_self]
-
     rw  [← hU_simp]
 
+    /- replacing the quotient map with the scalar multiplication with `g` -/
     apply ContDiffWithinAt.congr
       (f := (extChartAt I (Quotient.out y) ∘ (g • ·) ∘ (extChartAt I x).symm))
-    ·
-      have hgContMDiff : ContMDiff I I n (fun x : M ↦ g • x) :=
+    · have hgContMDiff : ContMDiff I I n (fun x : M ↦ g • x) :=
         ContMDiffConstSMul.contMDiff_const_smul g
       have hgContMDiffAt : ContMDiffAt I I n (fun x : M ↦ g • x) ((extChartAt I x).symm a) :=
         ContMDiff.contMDiffAt hgContMDiff
