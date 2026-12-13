@@ -68,19 +68,55 @@ example : q = q' := by rfl
 
 #check extChartAt
 
+variable (𝕜 G H) in
 theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G) := by
   rw [contMDiff_iff]
   constructor
   · exact continuous_quotient_mk'
-  · rintro x y
-    rw [IsOpen.contDiffOn_iff]
-    · intro a ha
-      have hq : IsLocalHomeomorph (q M G) := by
-        exact isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul
-      rw [show extChartAt I y = (chartAt H y).extend I from rfl]
-      rw [show chartAt H y
-        = hq.localInverseAt (Quotient.out y) ≫ₕ chartAt H (Quotient.out y) from rfl]
+  · rintro x y a ⟨hax, hay⟩
 
+    rw [show extChartAt I y = (chartAt H y).extend I from rfl]
+    have hq : IsLocalHomeomorph (q M G) := by
+      exact isLocalHomeomorph_quotientMk_of_properlyDiscontinuousSMul
+    rw [show chartAt H y =
+    hq.localInverseAt (Quotient.out y) ≫ₕ chartAt H (Quotient.out y) from rfl]
 
-      sorry
-    · sorry
+    simp only [OpenPartialHomeomorph.extend, OpenPartialHomeomorph.trans_toPartialEquiv,
+      PartialEquiv.coe_trans]
+
+    have hcancel (z : M)
+    (hz : z ∈ (hq.localInverseAt (Quotient.out y)).target) :
+    (hq.localInverseAt (Quotient.out y)).toPartialEquiv
+      (q M G z) = z := by
+      simpa only [OpenPartialHomeomorph.coe_toPartialEquiv, hq.localInverseAt_symm] using
+        (hq.localInverseAt (Quotient.out y)).right_inv hz
+    obtain ⟨g, hg⟩ : ∃ (g : G), g • ((extChartAt I x).symm a) ∈ (hq.localInverseAt (Quotient.out y)).target := by
+      have h_ima_y : ⟦((extChartAt I x).symm a)⟧ ∈ (hq.localInverseAt (Quotient.out y)).source := by
+        have hay' := hay
+        rw [extChartAt_source] at hay'
+        change q M G ((extChartAt I x).symm a) ∈
+        ((hq.localInverseAt (Quotient.out y)) ≫ₕ
+          chartAt H (Quotient.out y)).source at hay'
+        rw [OpenPartialHomeomorph.trans_source] at hay'
+        change q M G ((extChartAt I x).symm a) ∈
+        (hq.localInverseAt (Quotient.out y)).source
+        exact hay'.1
+      exact exists_smul_mem_localInverseAt_target h_ima_y
+
+    have h_map_simp : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
+      (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
+
+      (extChartAt I (Quotient.out y) ∘ (extChartAt I x).symm)
+
+      ((extChartAt I x).target ∩ ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
+      := by
+        intro s hs
+        simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
+          ModelWithCorners.toPartialEquiv_coe, PartialHomeomorph.toFun_eq_coe,
+          OpenPartialHomeomorph.coe_toPartialHomeomorph, PartialEquiv.coe_trans_symm,
+          PartialHomeomorph.coe_toPartialEquiv_symm,
+          OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
+          ModelWithCorners.toPartialEquiv_coe_symm, Function.comp_apply]
+
+        sorry
+    sorry
