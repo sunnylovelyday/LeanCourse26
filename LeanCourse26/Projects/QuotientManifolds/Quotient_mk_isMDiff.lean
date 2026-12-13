@@ -70,6 +70,7 @@ example : q = q' := by rfl
 
 variable (𝕜 G H) in
 theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G) := by
+  rename_i hContMDiffConstSMul
   rw [contMDiff_iff]
   constructor
   · exact continuous_quotient_mk'
@@ -132,5 +133,33 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
 
         sorry
     apply (contDiffWithinAt_inter' hU_open).mp
+    have hU_simp : U = ((extChartAt I x).target ∩
+      ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source ∩ U) := by
+      rw [show
+          U =
+            (extChartAt I x).symm ⁻¹'
+                ((fun x ↦ g⁻¹ • x) '' (hq.localInverseAt (Quotient.out y)).target ∩
+                  (extChartAt I x).source) ∩
+              ((extChartAt I x).target ∩
+                ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
+          from rfl]
+      simp only [Set.inter_comm, Set.inter_left_comm,
+      Set.inter_self]
+      simp only [← Set.inter_assoc, Set.inter_self]
 
-    sorry
+    rw  [← hU_simp]
+
+    apply ContDiffWithinAt.congr
+      (f := (extChartAt I (Quotient.out y) ∘ (g • ·) ∘ (extChartAt I x).symm))
+    ·
+      have hgContMDiff : ContMDiff I I n (fun x : M ↦ g • x) :=
+        ContMDiffConstSMul.contMDiff_const_smul g
+      have hgContMDiffAt : ContMDiffAt I I n (fun x : M ↦ g • x) ((extChartAt I x).symm a) :=
+        ContMDiff.contMDiffAt hgContMDiff
+
+      replace hgContMDiffAt := (contMDiffAt_iff.mp hgContMDiffAt).2
+
+      sorry
+    · assumption
+    · apply h_quot_onChart_Eq_smul_withinAt
+      assumption
