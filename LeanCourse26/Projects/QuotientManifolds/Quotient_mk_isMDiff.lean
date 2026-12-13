@@ -89,7 +89,9 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
     (hq.localInverseAt (Quotient.out y)).toPartialEquiv (q M G z) = z := by
       simpa only [OpenPartialHomeomorph.coe_toPartialEquiv, hq.localInverseAt_symm] using
         (hq.localInverseAt (Quotient.out y)).right_inv hz
-    /- obtain a neighborhood `U ⊆ g^(-1)(hq.localInverseAt (Quotient.out y)).target`
+
+    /- obtain a neighborhood
+    `U ⊆ (extChartAt I x).symm^(-1)(g^(-1)(hq.localInverseAt (Quotient.out y))).target`
     of `a` such that for all `s ∈ U` we have equlaity.    -/
     obtain ⟨g, hg⟩ : ∃ (g : G), g • ((extChartAt I x).symm a)
       ∈ (hq.localInverseAt (Quotient.out y)).target := by
@@ -102,6 +104,16 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
         rw [OpenPartialHomeomorph.trans_source] at hay'
         exact hay'.1
       exact exists_smul_mem_localInverseAt_target h_ima_y
+
+    let U := (extChartAt I x).symm⁻¹' ((g⁻¹ • ·)'' (hq.localInverseAt (Quotient.out y)).target
+      ∩ (extChartAt I x).source)
+    have hUg : ∀ (v : U), g • ((extChartAt I x).symm v)
+      ∈ (hq.localInverseAt (Quotient.out y)).target := by sorry
+    have hUa : (a ∈ U) := by sorry
+    have hU_open : (U ∩ ((extChartAt I x).target ∩
+    ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)) ∈
+    nhdsWithin a ((extChartAt I x).target ∩
+    ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source) := by sorry
 
     have h_map_simp : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
       (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
