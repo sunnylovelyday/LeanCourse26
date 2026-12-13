@@ -110,12 +110,41 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
       ∩ (extChartAt I x).source) ∩ ((extChartAt I x).target ∩
       ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
     have hUg : ∀ (v : U), g • ((extChartAt I x).symm v)
-      ∈ (hq.localInverseAt (Quotient.out y)).target := by sorry
-    have hUa : (a ∈ U) := by sorry
+      ∈ (hq.localInverseAt (Quotient.out y)).target := by
+      intro v
+      obtain ⟨z, hz, hzv⟩ := v.property.1.1
+      rw [← hzv, smul_inv_smul]
+      exact hz
+    have hUa : (a ∈ U) := by
+      constructor
+      · constructor
+        · refine ⟨g • ((extChartAt I x).symm a), ?_, ?_⟩
+          · exact hg
+          · exact inv_smul_smul g ((extChartAt I x).symm a)
+        · exact (extChartAt I x).map_target hax
+      · constructor
+        · exact hax
+        · exact hay
     have hU_open : U ∈
     nhdsWithin a ((extChartAt I x).target ∩
-    ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source) := by sorry
-
+    ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source) := by
+      let W : Set M :=
+        (g⁻¹ • ·) '' (hq.localInverseAt (Quotient.out y)).target
+          ∩ (extChartAt I x).source
+      have hW_open : IsOpen W := by
+        apply IsOpen.inter
+        · exact isOpenMap_smul g⁻¹ _ (hq.localInverseAt (Quotient.out y)).open_target
+        · exact isOpen_extChartAt_source x
+      have haW : (extChartAt I x).symm a ∈ W := hUa.1
+      have hW_nhds : W ∈ nhds ((extChartAt I x).symm a) :=
+        hW_open.mem_nhds haW
+      have hsymm : ContinuousAt (extChartAt I x).symm a :=
+        continuousAt_extChartAt_symm'' hax
+      have hpre : (extChartAt I x).symm ⁻¹' W ∈ nhds a :=
+        hsymm.preimage_mem_nhds hW_nhds
+      apply Filter.inter_mem
+      · exact mem_nhdsWithin_of_mem_nhds hpre
+      · exact self_mem_nhdsWithin
     have h_quot_onChart_Eq_smul_withinAt : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
       (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
 
@@ -131,7 +160,15 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
           OpenPartialHomeomorph.coe_toPartialHomeomorph_symm,
           ModelWithCorners.toPartialEquiv_coe_symm, Function.comp_apply]
 
-        sorry
+        have hgs := hUg ⟨s, hsx, hsy⟩
+        change g • ((chartAt H x).symm (I.symm s))
+          ∈ (hq.localInverseAt (Quotient.out y)).target at hgs
+        have hq_smul : q M G (g • ((chartAt H x).symm (I.symm s))) =
+            q M G ((chartAt H x).symm (I.symm s)) :=
+          quotient_smul_eq
+        have hc := hcancel _ hgs
+        simp only [OpenPartialHomeomorph.coe_toPartialEquiv] at hc
+        rw [← hq_smul, hc]
     apply (contDiffWithinAt_inter' hU_open).mp
     have hU_simp : U = ((extChartAt I x).target ∩
       ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source ∩ U) := by
@@ -157,9 +194,29 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
       have hgContMDiffAt : ContMDiffAt I I n (fun x : M ↦ g • x) ((extChartAt I x).symm a) :=
         ContMDiff.contMDiffAt hgContMDiff
 
-      replace hgContMDiffAt := (contMDiffAt_iff.mp hgContMDiffAt).2
-
-      sorry
+      have hsource : (extChartAt I x).symm a ∈ (chartAt H x).source := by
+        simpa only [extChartAt_source] using (extChartAt I x).map_target hax
+      have himage : g • ((extChartAt I x).symm a)
+          ∈ (chartAt H (Quotient.out y)).source := by
+        have hay' := hay
+        rw [extChartAt_source] at hay'
+        change q M G ((extChartAt I x).symm a) ∈
+          ((hq.localInverseAt (Quotient.out y)) ≫ₕ
+            chartAt H (Quotient.out y)).source at hay'
+        rw [OpenPartialHomeomorph.trans_source] at hay'
+        have hlocal := hcancel _ hg
+        have hq_smul : q M G (g • ((extChartAt I x).symm a)) =
+            q M G ((extChartAt I x).symm a) := quotient_smul_eq
+        rw [hq_smul] at hlocal
+        have hmem := hay'.2
+        change (hq.localInverseAt (Quotient.out y)).toPartialEquiv
+          (q M G ((extChartAt I x).symm a)) ∈
+          (chartAt H (Quotient.out y)).source at hmem
+        rwa [hlocal] at hmem
+      have hcoord :=
+        ((contMDiffAt_iff_of_mem_source hsource himage).mp hgContMDiffAt).2
+      rw [(extChartAt I x).right_inv hax] at hcoord
+      exact hcoord.mono fun s hs ↦ extChartAt_target_subset_range x hs.2.1
     · assumption
     · apply h_quot_onChart_Eq_smul_withinAt
       assumption
