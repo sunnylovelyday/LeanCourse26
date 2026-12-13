@@ -106,21 +106,21 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
       exact exists_smul_mem_localInverseAt_target h_ima_y
 
     let U := (extChartAt I x).symm⁻¹' ((g⁻¹ • ·)'' (hq.localInverseAt (Quotient.out y)).target
-      ∩ (extChartAt I x).source)
+      ∩ (extChartAt I x).source) ∩ ((extChartAt I x).target ∩
+      ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
     have hUg : ∀ (v : U), g • ((extChartAt I x).symm v)
       ∈ (hq.localInverseAt (Quotient.out y)).target := by sorry
     have hUa : (a ∈ U) := by sorry
-    have hU_open : (U ∩ ((extChartAt I x).target ∩
-    ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)) ∈
+    have hU_open : U ∈
     nhdsWithin a ((extChartAt I x).target ∩
     ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source) := by sorry
 
-    have h_map_simp : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
+    have h_quot_onChart_Eq_smul_withinAt : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
       (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
 
       (extChartAt I (Quotient.out y) ∘ (g • ·) ∘ (extChartAt I x).symm)
 
-      ((extChartAt I x).target ∩ ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
+      U
       := by
         rintro s ⟨hsx, hsy⟩
         simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
@@ -131,4 +131,6 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
           ModelWithCorners.toPartialEquiv_coe_symm, Function.comp_apply]
 
         sorry
+    apply (contDiffWithinAt_inter' hU_open).mp
+
     sorry
