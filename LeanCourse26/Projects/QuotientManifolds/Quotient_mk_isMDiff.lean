@@ -86,11 +86,13 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
 
     have hcancel (z : M)
     (hz : z ∈ (hq.localInverseAt (Quotient.out y)).target) :
-    (hq.localInverseAt (Quotient.out y)).toPartialEquiv
-      (q M G z) = z := by
+    (hq.localInverseAt (Quotient.out y)).toPartialEquiv (q M G z) = z := by
       simpa only [OpenPartialHomeomorph.coe_toPartialEquiv, hq.localInverseAt_symm] using
         (hq.localInverseAt (Quotient.out y)).right_inv hz
-    obtain ⟨g, hg⟩ : ∃ (g : G), g • ((extChartAt I x).symm a) ∈ (hq.localInverseAt (Quotient.out y)).target := by
+    /- obtain a neighborhood `U ⊆ g^(-1)(hq.localInverseAt (Quotient.out y)).target`
+    of `a` such that for all `s ∈ U` we have equlaity.    -/
+    obtain ⟨g, hg⟩ : ∃ (g : G), g • ((extChartAt I x).symm a)
+      ∈ (hq.localInverseAt (Quotient.out y)).target := by
       have h_ima_y : ⟦((extChartAt I x).symm a)⟧ ∈ (hq.localInverseAt (Quotient.out y)).source := by
         have hay' := hay
         rw [extChartAt_source] at hay'
@@ -98,19 +100,17 @@ theorem quotient_mkisMDiff [ContMDiffConstSMul I n G M] : ContMDiff I I n (q M G
         ((hq.localInverseAt (Quotient.out y)) ≫ₕ
           chartAt H (Quotient.out y)).source at hay'
         rw [OpenPartialHomeomorph.trans_source] at hay'
-        change q M G ((extChartAt I x).symm a) ∈
-        (hq.localInverseAt (Quotient.out y)).source
         exact hay'.1
       exact exists_smul_mem_localInverseAt_target h_ima_y
 
     have h_map_simp : Set.EqOn ((extChartAt I (Quotient.out y)) ∘
       (hq.localInverseAt (Quotient.out y)).toPartialEquiv ∘ q M G ∘ (extChartAt I x).symm)
 
-      (extChartAt I (Quotient.out y) ∘ (extChartAt I x).symm)
+      (extChartAt I (Quotient.out y) ∘ (g • ·) ∘ (extChartAt I x).symm)
 
       ((extChartAt I x).target ∩ ↑(extChartAt I x).symm ⁻¹' q M G ⁻¹' (extChartAt I y).source)
       := by
-        intro s hs
+        rintro s ⟨hsx, hsy⟩
         simp only [extChartAt, OpenPartialHomeomorph.extend, PartialEquiv.coe_trans,
           ModelWithCorners.toPartialEquiv_coe, PartialHomeomorph.toFun_eq_coe,
           OpenPartialHomeomorph.coe_toPartialHomeomorph, PartialEquiv.coe_trans_symm,
